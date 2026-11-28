@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinanFlow – Controle Financeiro Pessoal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">FF</span>
+        <div>
+          <h1>FinanFlow</h1>
+          <p>Controle Financeiro Pessoal</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnDemo" class="btn btn-outline" type="button" title="Carrega lançamentos de exemplo">
+          Carregar Exemplo
+        </button>
+        <button id="btnExport" class="btn btn-outline" type="button" title="Baixar dados em formato CSV">
+          Exportar CSV
+        </button>
+        <button id="btnTheme" class="btn btn-icon" type="button" aria-label="Alternar tema claro e escuro">
+          Modo Escuro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Cartões de Resumo -->
+    <section class="summary-grid" aria-label="Resumo financeiro">
+      <article class="card summary-card balance">
+        <span class="card-label">Saldo Atual</span>
+        <strong id="totalBalance" class="card-value">R$ 0,00</strong>
+        <small id="balanceStatus" class="card-sub">Nenhum lançamento registrado</small>
+      </article>
+      <article class="card summary-card income">
+        <span class="card-label">Total de Receitas</span>
+        <strong id="totalIncome" class="card-value">R$ 0,00</strong>
+        <small id="incomeCount" class="card-sub">0 entradas</small>
+      </article>
+      <article class="card summary-card expense">
+        <span class="card-label">Total de Despesas</span>
+        <strong id="totalExpense" class="card-value">R$ 0,00</strong>
+        <small id="expenseCount" class="card-sub">0 saídas</small>
+      </article>
+    </section>
+
+    <!-- Formulário e Gráfico -->
+    <section class="dashboard-grid">
+      <article class="card">
+        <h2 class="section-title">Novo Lançamento</h2>
+        <form id="transactionForm" class="tx-form" novalidate>
+          <div class="form-group">
+            <label for="description">Descrição</label>
+            <input type="text" id="description" placeholder="Ex.: Salário, Supermercado, Aluguel..." required maxlength="60" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Valor (R$)</label>
+              <input type="number" id="amount" placeholder="0,00" step="0.01" min="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="type">Tipo</label>
+              <select id="type" required>
+                <option value="expense">Despesa (Saída)</option>
+                <option value="income">Receita (Entrada)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Categoria</label>
+              <select id="category" required>
+                <option value="Alimentação">Alimentação</option>
+                <option value="Moradia">Moradia</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Educação">Educação</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Lazer">Lazer</option>
+                <option value="Salário">Salário</option>
+                <option value="Renda Extra">Renda Extra</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Data</label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Adicionar Lançamento</button>
+        </form>
+      </article>
+
+      <article class="card chart-card">
+        <div class="card-header-inline">
+          <h2 class="section-title">Despesas por Categoria</h2>
+          <span id="chartTotalLabel" class="badge">R$ 0,00</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="expenseChart" width="240" height="240" aria-label="Gráfico de despesas por categoria"></canvas>
+          <div id="chartEmpty" class="empty-state">
+            Cadastre uma despesa ou clique em <strong>Carregar Exemplo</strong> para visualizar o gráfico.
+          </div>
+          <ul id="chartLegend" class="chart-legend"></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Filtros e Histórico -->
+    <section class="card history-section">
+      <div class="history-header">
+        <h2 class="section-title">Histórico de Lançamentos</h2>
+        <button id="btnClearAll" class="btn btn-danger-ghost" type="button">Limpar Tudo</button>
+      </div>
+
+      <div class="filters-bar">
+        <input type="search" id="searchInput" placeholder="Buscar por descrição..." aria-label="Buscar por descrição" />
+        <select id="filterType" aria-label="Filtrar por tipo">
+          <option value="all">Todos os tipos</option>
+          <option value="income">Somente Receitas</option>
+          <option value="expense">Somente Despesas</option>
+        </select>
+        <select id="filterCategory" aria-label="Filtrar por categoria">
+          <option value="all">Todas as categorias</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Moradia">Moradia</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Educação">Educação</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Salário">Salário</option>
+          <option value="Renda Extra">Renda Extra</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+
+      <div class="table-responsive">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Categoria</th>
+              <th>Tipo</th>
+              <th class="text-right">Valor</th>
+              <th class="text-center">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="transactionList"></tbody>
+        </table>
+        <p id="emptyListMsg" class="empty-state hidden">Nenhum lançamento encontrado para os filtros selecionados.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>FinanFlow – Projeto Prático de Engenharia de Prompt | Desenvolvido por <strong>Lucas Melo Mendonça</strong></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
