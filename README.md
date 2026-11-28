@@ -61,10 +61,13 @@ A aplicação foi construída de forma incremental por meio de prompts estrutura
 
 ## Capturas de Tela
 
-*(Opcional: após subir imagens na pasta do repositório, você pode exibi-las aqui)*
-
 - Tela Principal (Dashboard)
+- <img width="734" height="897" alt="Captura de tela 2026-11-28 114232" src="https://github.com/user-attachments/assets/b8bb6b46-8c3f-4f0a-823f-b787cc84a5c5" />
+<img width="744" height="910" alt="Captura de tela 2026-11-28 113906" src="https://github.com/user-attachments/assets/c5d420e2-9031-4a7c-ad26-f5cb0a674ddd" />
+
 - Modo Escuro e Filtros
+<img width="767" height="909" alt="Captura de tela 2026-11-28 113953" src="https://github.com/user-attachments/assets/e58e8f8c-a21f-409c-bc78-4b524d006999" />
+<img width="757" height="914" alt="Captura de tela 2026-11-28 113913" src="https://github.com/user-attachments/assets/794aac49-88e1-44d0-896b-c8c55fa23173" />
 
 ---
 
